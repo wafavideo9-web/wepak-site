@@ -1,27 +1,35 @@
-<!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wepak - Pakistan Ka Apna Social App</title>
+<title>Wepak post</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff;text-align:center}
-.hero{padding:60px 20px;background:linear-gradient(135deg,#ff0050,#7a00ff)}
-.hero h1{font-size:50px;margin:10px 0}.hero p{opacity:.9;font-size:18px}
-.btn{display:inline-block;background:#fff;color:#000;padding:15px 30px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:20px}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:30px}
-.card{background:#1c1c1c;padding:20px;border-radius:15px;width:260px}
-.card h3{color:#ff0050}
-footer{opacity:.6;padding:20px;font-size:13px}
-</style></head><body>
-<div class="hero">
-<h1>WEPAK 🇵🇰</h1>
-<p> Short Video + Jobs + Marketplace App</p>
-<a class="btn" href="#">⬇️ Download App - Coming Soon</a>
-<p style="font-size:13px;margin-top:15px">Build-27 | 100% Free | Made in Pakistan</p>
+  body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f1f5f9;color:#0f172a;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+  .card{background:#fff;border-radius:20px;box-shadow:0 4px 20px #0002;max-width:420px;width:100%;padding:28px;text-align:center}
+  .logo{width:72px;height:72px;border-radius:18px;background:#121212;color:#fff;font-size:42px;font-weight:700;line-height:72px;margin:0 auto 12px;position:relative}
+  h1{margin:6px 0 4px;color:#0d9373}
+  p{color:#475569;line-height:1.6}
+  a.btn{display:block;background:#0d9373;color:#fff;text-decoration:none;padding:14px;border-radius:14px;font-weight:600;margin-top:18px}
+  small{display:block;margin-top:16px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">W</div>
+  <h1>Wepak</h1>
+  <p>Someone shared a post with you.<br>کسی نے آپ کے ساتھ Wepak کی پوسٹ شیئر کی ہے۔</p>
+  <a class="btn" id="open" href="#">Open in Wepak / ایپ میں کھولیں</a>
+  <small>If the app does not open, install Wepak first and tap this link again.<br>ایپ نہ کھلے تو پہلے Wepak انسٹال کریں، پھر لنک دوبارہ دبائیں۔</small>
 </div>
-<div class="cards">
-<div class="card"><h3>🎬 Short Videos</h3><p>Apni awaz, apni pehchan. Desi content, desi maza.</p></div>
-<div class="card"><h3>💼 Jobs</h3><p>Pakistan ki jobs - ek jagah. Apply karo, kaam pao.</p></div>
-<div class="card"><h3>🛒 Marketplace</h3><p>Becho aur khareedo - bilkul free, bina commission.</p></div>
-</div>
-<footer>© 2026 Wepak</footer>
-</body></html>
+<script>
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var app = 'wepak://post/' + encodeURIComponent(id);
+  var intent = 'intent://post/' + encodeURIComponent(id) + '#Intent;scheme=wepak;package=com.wafavideo.wepak;end';
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var target = isAndroid ? intent : app;
+  document.getElementById('open').href = target;
+  if (id) setTimeout(function(){ location.href = target; }, 400);
+</script>
+</body>
+</html>
