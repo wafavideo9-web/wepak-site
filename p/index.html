@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wepak post</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f1f5f9;color:#0f172a;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+  .card{background:#fff;border-radius:20px;box-shadow:0 4px 20px #0002;max-width:420px;width:100%;padding:28px;text-align:center}
+  .logo{width:72px;height:72px;border-radius:18px;background:#121212;color:#fff;font-size:42px;font-weight:700;line-height:72px;margin:0 auto 12px;position:relative}
+  h1{margin:6px 0 4px;color:#0d9373}
+  p{color:#475569;line-height:1.6}
+  a.btn{display:block;background:#0d9373;color:#fff;text-decoration:none;padding:14px;border-radius:14px;font-weight:600;margin-top:18px}
+  small{display:block;margin-top:16px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">W</div>
+  <h1>Wepak</h1>
+  <p>Someone shared a post with you.<br>کسی نے آپ کے ساتھ Wepak کی پوسٹ شیئر کی ہے۔</p>
+  <a class="btn" id="open" href="#">Open in Wepak / ایپ میں کھولیں</a>
+  <small>If the app does not open, install Wepak first and tap this link again.<br>ایپ نہ کھلے تو پہلے Wepak انسٹال کریں، پھر لنک دوبارہ دبائیں۔</small>
+</div>
+<script>
+  var id = new URLSearchParams(location.search).get('id') || '';
+  var app = 'wepak://post/' + encodeURIComponent(id);
+  var intent = 'intent://post/' + encodeURIComponent(id) + '#Intent;scheme=wepak;package=com.wafavideo.wepak;end';
+  var isAndroid = /android/i.test(navigator.userAgent);
+  var target = isAndroid ? intent : app;
+  document.getElementById('open').href = target;
+  if (id) setTimeout(function(){ location.href = target; }, 400);
+</script>
+</body>
+</html>
